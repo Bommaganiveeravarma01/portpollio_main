@@ -1,0 +1,13 @@
+# Local previews and generated downloads
+/export/
+*.zip
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.env
+.env.*
+.vscode/
+.idea/

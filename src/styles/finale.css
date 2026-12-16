@@ -1,0 +1,108 @@
+/* A single product illustration follows the existing four LabelIQ steps. */
+@container(min-width:312px){
+ #work .split>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ #work .split>div:first-child>:is(p,.award){grid-column:1/-1}
+ #main #work-title{font-size:clamp(2.9rem,15.65cqi,7.45rem)}
+ #main #work .primary{
+  grid-column:2;grid-row:2;white-space:nowrap;
+  min-height:clamp(2.7rem,10cqi,3.26rem);padding-inline:clamp(.62rem,3.08cqi,1.25rem);
+  gap:.65em;font-size:clamp(.8rem,3.2cqi,1rem);
+  clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 calc(100% - 11px))
+ }
+ #main #work .primary img{width:1.28em;height:1.28em}
+ #main #work .award{margin-bottom:0;margin-top:clamp(1.2rem,5cqi,1.8rem)}
+}
+#main #work .lab{
+ margin-top:clamp(1.35rem,5cqi,2.2rem);display:grid;align-items:center;
+ grid-template-columns:45% 1fr;column-gap:3%;border-block:1px solid var(--line);
+ padding-block:clamp(.5rem,2cqi,1rem) .94rem;
+}
+#work .carton{
+ display:block;width:100%;height:auto;max-height:13rem;stroke:none;
+ color:var(--accent);pointer-events:none;overflow:visible
+}
+.carton :is(.parcel,.scan,.measure-type,.report,.verified){
+ transition:transform .52s var(--ease),opacity .35s ease;transform-origin:center;transform-box:fill-box
+}
+.carton :is(.scan,.measure-type,.report,.verified){opacity:0}
+.carton .report{transform:translate(-12px,12px) scale(.84)}
+.carton .verified{transform:scale(.62)}
+[data-step="0"] .scan,[data-step="1"] .measure-type,[data-step="3"] .verified{opacity:1;transform:none}
+[data-step="1"] .parcel{transform:scale(1.06)}
+:is([data-step="2"],[data-step="3"]) .parcel{transform:translate(-33px,-4px) scale(.79);opacity:.73}
+:is([data-step="2"],[data-step="3"]) .report{opacity:1;transform:none}
+[data-step="3"] .verified{transition-delay:.16s}
+@media(prefers-reduced-motion:no-preference){
+ html.opted-in #work .lab.on-page[data-step="0"] .scan-light{animation:read-label 2.9s ease-in-out 2 alternate}
+ @keyframes read-label{0%,100%{transform:translateY(0)}25%{transform:translateY(-28px)}75%{transform:translateY(28px)}}
+}
+#main #work .steps{display:flex;flex-direction:column;align-items:stretch;counter-reset:phase}
+#main #work .steps button{
+ display:flex;align-items:center;gap:.83em;position:relative;counter-increment:phase;
+ margin:0;border:0;border-radius:0;font-size:clamp(.86rem,3.21cqi,1.12rem);
+ min-height:clamp(2.65rem,9.1cqi,3.15rem);padding:.38rem .3rem .38rem .68em;
+ text-align:left;line-height:1.3;font-weight:500;color:#dde4f4;
+ border-left:1px solid var(--line);transition:color .25s,border-color .25s;background:none
+}
+#main #work .steps button::before{
+ content:counter(phase,decimal-leading-zero) / "";
+ font:500 .75em/1 var(--mono);color:#b7c3d6;letter-spacing:.03em
+}
+#main #work .steps button[aria-pressed=true]{
+ border-color:var(--season);color:var(--accent);
+ background:linear-gradient(90deg,color-mix(in srgb,var(--season) 14%,transparent),transparent 95%)
+}
+#main #work .steps button[aria-pressed=true]::before{color:inherit}
+#main #work .steps button:is(:hover,:focus-visible){color:white;background-color:#ffffff0c}
+#main #work #step-info{
+ grid-column:1/-1;font-size:clamp(.91rem,3.18cqi,1.15rem);
+ line-height:1.43;margin:.8rem 0 0;min-height:2.86em;
+ color:#eff5ff;text-wrap:pretty
+}
+@container(min-width:465px){
+ #main #work #step-info{min-height:1.43em}
+}
+@container(max-width:334px){
+ #main #work .lab{grid-template-columns:39% 1fr;column-gap:1%}
+ #main #work .steps button{padding-left:.44em;gap:.56em;font-size:.825rem}
+}
+@container(max-width:258px){
+ #main #work .lab{grid-template-columns:36% 1fr}
+ #main #work #step-info{min-height:4.29em}
+ #main #work .steps button{padding:.45rem .13rem .45rem .42rem}
+ #main #work .steps button:before{display:none}
+}
+#main .panel :is(a,button,.lab),footer a{scroll-margin-block:calc(var(--cutoff,var(--header)) + .85rem) .9rem}
+#main .panel :is(a,button):focus-visible,footer a:focus-visible{
+ outline:2px solid var(--season);outline-offset:3px
+}
+#main #work .steps button:focus-visible{outline-offset:-2px}
+@media(max-width:479px),(max-width:760px) and (min-height:521px),(max-aspect-ratio:9/10){
+ /* The caption occupies one line at the water's edge. Keep the koi visible. */
+ .pinned #forest #stage .branch-info{
+  display:flex;align-items:baseline;gap:.6rem;width:max-content;
+  padding:.38rem .72rem;max-width:93vw;white-space:normal;
+  border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+  text-align:left;text-shadow:0 1px 6px #010512,0 0 9px #010512
+ }
+ .pinned #forest #stage .branch-info:before{
+  content:"";position:absolute;inset:-.95rem -60vw -.85rem;
+  background:linear-gradient(transparent,#020610e8 41%,var(--bg));z-index:-1
+ }
+ .pinned #forest #stage .branch-info small{
+  font:650 clamp(.60rem,2.58vw,.73rem)/1.3 "DM Sans",sans-serif;
+  letter-spacing:.11em;color:var(--season);margin:0;flex-shrink:0
+ }
+ .pinned #forest #stage .branch-info strong{
+  color:#f6faff;font:500 clamp(.79rem,3.44vw,1rem)/1.3 "DM Sans",sans-serif
+ }
+ .pinned #forest #stage .branch-info small:after{
+  content:"";display:inline-block;width:clamp(.85rem,4vw,2.1rem);height:1px;
+  margin:0 0 .28em .56rem;background:currentColor;opacity:.65
+ }
+ .pinned #forest #stage .leader.show{opacity:.48}
+}
+@media(max-width:325px){
+ .pinned #forest #stage .branch-info{gap:.36rem;padding-inline:.25rem}
+ .pinned #forest #stage .branch-info small:after{width:.6rem;margin-left:.35rem}
+}

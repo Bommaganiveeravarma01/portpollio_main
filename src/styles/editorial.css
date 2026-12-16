@@ -1,0 +1,171 @@
+/* Type and rhythm for the main portfolio. The tree, controls and tour
+   retain their own layout. The second line remains ordinary, selectable text. */
+#main{
+ --script:Georgia,"Times New Roman","Noto Serif",serif;
+ --paper:#f7f8ff;
+ --soft:#ced5e6;
+ --accent:color-mix(in srgb,var(--season) 84%,white);
+ counter-reset:folio;
+}
+#name,#home .intro .eyebrow,#home .role{pointer-events:auto;cursor:text}
+#name{display:flow-root}
+#name b{font-weight:635;letter-spacing:-.069em}
+#name>span{
+ position:relative;font:italic 400 1.017em/.965 var(--script);
+ letter-spacing:-.051em;padding:0 .075em .255em .036em;margin-bottom:-.255em;
+}
+#name .period{color:var(--season);-webkit-text-fill-color:currentColor}
+#name ::selection,.phrase::selection{color:white;-webkit-text-fill-color:white}
+.flourish{
+ position:absolute;width:43%;height:auto;right:-.042em;bottom:.021em;overflow:visible;
+ pointer-events:none;color:var(--season)
+}
+#home .role br{display:none}
+#home .intro .role{color:var(--soft);letter-spacing:.002em;line-height:1.43}
+.role .phrase{
+ display:block;color:var(--paper);font-size:1.205em;line-height:1.36;
+ letter-spacing:-.028em;font-weight:525;
+}
+#home .intro .eyebrow{font-family:"DM Sans",sans-serif;font-weight:680;letter-spacing:.165em;gap:1em}
+#home .intro .eyebrow time{font-weight:540;color:var(--paper);letter-spacing:.14em}
+#home .intro .eyebrow:before{
+ position:relative;height:1px;box-shadow:0 0 7px color-mix(in srgb,var(--season) 30%,transparent);
+ background:linear-gradient(to right,transparent,var(--season))
+}
+#home .intro .eyebrow b{height:.92em;transform:rotate(24deg)}
+@media (min-width:761px) and (min-aspect-ratio:901/1000) and (min-height:521px){
+ #name>span{margin-left:-.025em}
+ #home .intro .role{font-size:clamp(.96rem,min(1.46vw,2.46svh),1.63rem);max-width:100%}
+ #home .role .phrase{margin-bottom:.08em}
+ #home .intro .eyebrow{margin-bottom:clamp(.73rem,2.7svh,1.65rem)}
+ #home .intro .cta-set{margin-top:clamp(1.3rem,3.95svh,3rem)}
+ #home .dock{isolation:isolate}
+ #home .dock:before{
+  content:"";position:absolute;pointer-events:none;z-index:-1;
+  inset:-125% calc(-1 * var(--pad)) -115% 20%;
+  background:linear-gradient(transparent,#03051add 54%,#030617bb);
+  mask-image:linear-gradient(to right,transparent,#000 42%)
+ }
+ #home .dock .scroll{color:#eff5ff}
+}
+@media(max-width:479px),(max-width:760px) and (min-height:521px),(max-aspect-ratio:9/10){
+ #home .intro .eyebrow{font-size:clamp(.6rem,2.78vw,.91rem);gap:.79em;letter-spacing:.14em}
+ #home .intro .role{line-height:1.39;letter-spacing:0;margin-top:max(1.65svh,min(4.35vw,2.25svh))}
+ #home .role .phrase{font-size:1.135em}
+ #name>span{padding-left:0}
+}
+@media (min-width:480px) and (max-height:520px),(max-width:355px),(max-height:700px) and (max-aspect-ratio:9/10){
+ #home .intro .role{line-height:1.26;letter-spacing:-.008em;margin-top:min(4.1vw,2.25svh)}
+ #home .role .phrase{font-size:1.07em;line-height:1.28}
+ #home .intro .eyebrow{gap:.56em;letter-spacing:.1em}
+ #home .intro .eyebrow time{letter-spacing:.085em}
+}
+@media(max-width:314px),(min-width:480px) and (max-width:560px) and (max-height:520px){
+ #home .intro .eyebrow{font-size:.57rem}
+ #home .intro .role{font-size:.795rem;letter-spacing:-.018em;margin-top:2svh}
+}
+
+/* Keep the primary action named wherever the entire row can fit. */
+@media(min-width:945px) and (max-width:1040px) and (min-height:521px),
+      (min-width:490px) and (max-aspect-ratio:9/10),
+      (min-width:490px) and (max-width:760px) and (min-height:521px){
+ #home .cta-set #explore{font-size:.90rem;gap:.54rem;width:auto;padding-inline:1em;white-space:nowrap}
+}
+@media(min-width:385px) and (max-width:489px) and (min-height:521px){
+ #home .intro .cta-set{gap:.34rem}
+ #home .cta-set #explore,#home .cta-set #take-flight{
+  width:auto;font-size:clamp(.79rem,3.36vw,.94rem);gap:.35em;padding-inline:.72em;white-space:nowrap
+ }
+ #home .cta-set #explore svg,#home .cta-set #take-flight svg{width:1.35em;height:1.35em}
+ #home .intro .social{width:clamp(1.95rem,8.1vw,2.25rem)}
+ #home .intro .social img{width:1.18rem;height:1.18rem}
+}
+
+/* Keep the section number, rule and caption on one baseline. */
+#main .panel{counter-increment:folio;container-type:inline-size}
+.panel .eyebrow{
+ font:650 clamp(.68rem,2.65cqi,.88rem)/1.38 "DM Sans",sans-serif;
+ color:var(--accent);gap:1em;letter-spacing:.145em;margin-bottom:clamp(.9rem,4cqi,1.65rem)
+}
+.panel .eyebrow:before{display:none}
+.folio{
+ font:500 1.045em/1 var(--mono);letter-spacing:.04em;display:flex;align-items:center;
+ gap:.92em;color:var(--paper);flex-shrink:0
+}
+.folio:before{content:counter(folio,decimal-leading-zero)}
+.folio:after{
+ content:"";width:clamp(1.35rem,8.5cqi,3.8rem);height:1px;
+ background:linear-gradient(to right,#ffffff40,var(--season));transform-origin:left
+}
+#main .panel h2{
+ color:var(--paper);font-size:clamp(1.53rem,11cqi,5.3rem);line-height:1.045;
+ font-weight:565;letter-spacing:-.05em;text-wrap:balance;margin-left:-.044em
+}
+#main .panel h2 .phrase{
+ font-family:var(--script);font-style:italic;font-weight:400;letter-spacing:-.046em;
+ color:var(--accent)
+}
+#main #about-title{font-size:clamp(1.3rem,9.35cqi,4.45rem)}
+:is(#about,#coding,#skills,#achievements) h2 .phrase{display:block;line-height:1.13}
+#main #skills-title{font-size:clamp(1.36rem,10.7cqi,5rem)}
+#main #work-title{font-size:clamp(2.9rem,17cqi,8rem);font-weight:610}
+#main #work-title .phrase{font:inherit;letter-spacing:inherit}
+#main :is(#contact-title,#education-title){font-size:clamp(1.82rem,14.2cqi,6.6rem)}
+#main .panel :is(p:not(.eyebrow),dd,.records span,.interests span,.minor,.skill-text span,.award span){
+ text-wrap:pretty;color:var(--soft)
+}
+#main .panel p.lead,#main #education-title+p{
+ margin-top:clamp(1.02rem,4.8cqi,1.72rem);line-height:1.56;color:#eef2fb;
+ font-size:clamp(.98rem,3.67cqi,1.45rem);letter-spacing:-.012em
+}
+#main .panel :is(.lead strong,.minor,.tech button[aria-pressed=true] strong,.steps button[aria-pressed=true],.records a:hover strong){color:var(--accent)}
+#main .panel .minor{font-weight:510}
+#main .panel .award{border-left-color:var(--season)}
+#main .panel :is(.tech button,.steps button)[aria-pressed=true]{
+ border-color:var(--season);
+ background:linear-gradient(128deg,color-mix(in srgb,var(--season) 12%,transparent),transparent 84%)
+}
+#main .panel .primary{background:linear-gradient(109deg,var(--first),var(--season));color:#0d1320}
+#main .panel .list a span{color:var(--soft);font-variant-numeric:tabular-nums}
+#main .panel .records dt,#main .direct small{
+ font:650 .74rem/1.55 "DM Sans",sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)
+}
+#main .records dd{color:#f8f9fc;font-size:clamp(1rem,3.78cqi,1.4rem);line-height:1.41;font-weight:520}
+#main .panel .records>a{position:relative;padding-right:2rem}
+#main .panel .records>a:after{
+ content:"";position:absolute;right:.4rem;top:1.6rem;width:.51rem;height:.51rem;
+ border-top:1.5px solid var(--accent);border-right:1.5px solid var(--accent);
+ transform:rotate(45deg);transition:transform .3s var(--ease)
+}
+#main .panel .records>a:is(:hover,:focus-visible):after{transform:translateX(.25rem) rotate(45deg)}
+@container (max-width:320px){
+ .panel .eyebrow{font-size:.62rem;letter-spacing:.088em;gap:.7em}
+ .folio{gap:.6em}
+ #main .panel p.lead,#main #education-title+p{font-size:.95rem}
+ #main .panel .records>a{padding-right:1.2rem}
+}
+@container (max-width:264px){
+ .folio:after{display:none}
+ #main .panel h2,#main #skills-title{font-size:10.65cqi}
+ #main #about-title{font-size:9.45cqi}
+ #main .panel .records>a{padding-right:0}
+ #main .panel .records>a:after{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .unveil .flourish{animation:write-name 1.08s .68s var(--ease) both}
+ .unveil .flourish .nib{animation:bud-in .58s 1.21s both;transform-origin:230px 16px}
+ @keyframes write-name{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -1px 0 0)}}
+ @keyframes bud-in{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+ @supports(animation-timeline:view()){
+  .panel>*{animation:none}
+  .panel :is(.eyebrow,h2,.lead,.interests li,.records>a,.records>div,.award,.list a,.tech li,#practice-milestones,.lab,.links,.direct){
+   animation:page-in both linear;animation-timeline:view();animation-range:entry 0% entry 88%
+  }
+  @keyframes page-in{from{opacity:.63;transform:translateY(.7rem)}to{opacity:1;transform:none}}
+  .panel .folio:after{animation:extend linear both;animation-timeline:view();animation-range:entry 0% cover 17%}
+ }
+}
+@media(forced-colors:active){
+ #name>span,#name .period{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText}
+ .flourish{display:none}
+}

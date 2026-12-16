@@ -1,0 +1,7 @@
+Meridian landscape and tree
+
+The home page, Branches and the full-screen viewer share one procedural scene. The sky, mountains, moon, pagoda, lake and weather are drawn with Canvas 2D. The rotating tree, roots, flowers and koi use Three.js and custom shaders. A simplified Canvas renderer supports browsers without WebGL.
+
+The local tree.js file contains the artwork and animation code. Search for drawValley, celestial, makeWeather, growGarden, makePlumage and makeWings to find specific components. Each exported PNG is drawn from the current camera, season and tree finish.
+
+The icons and LeetCode badges come from the portfolio. Their brand marks belong to their respective owners. The assets directory includes licenses for Three.js, Space Grotesk and DM Sans.

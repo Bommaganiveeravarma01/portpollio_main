@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b13">
+<title>Veera Varma · Screen Studio</title>
+<link rel="icon" href="__LOGO__">
+<style>
+@font-face{font-family:DM;src:url("__SANS__") format("woff2");font-weight:100 1000}
+@font-face{font-family:Space;src:url("__SPACE__") format("woff2");font-weight:300 700}
+:root{font-family:DM,system-ui,sans-serif;color-scheme:dark;--border:#b2cceb29;--hint:#a1aec6;--cyan:#83f5df;--wall:#080b12;--mono:'SFMono-Regular',Consolas,monospace;color:#f2f7ff;background:var(--wall);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column}
+button,select,input,a{color:inherit;background:none;border:0;font:inherit;text-decoration:none;cursor:pointer}
+button,a,.group{display:flex;align-items:center;justify-content:center;gap:.54rem}
+button,a{transition:background .22s,color .22s,border-color .22s;white-space:nowrap}
+button{padding:0}button:hover,a:hover{background:#c9ebff14;color:white}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+[hidden]{display:none!important}
+svg{width:1.18rem;height:1.18rem;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding:max(1.05rem,env(safe-area-inset-top)) max(2.7vw,env(safe-area-inset-left)) 1.05rem;border-bottom:1px solid var(--border);background:linear-gradient(110deg,#0b101d,#0a0c15);position:relative;z-index:1}
+.identity{display:flex;align-items:center;gap:1.15rem}
+.identity img{display:block;width:4.08rem}
+h1{margin:0;font:540 1.16rem Space,sans-serif;letter-spacing:-.05em;border-left:1px solid var(--border);padding-left:1.1rem}
+.modes{display:flex;padding:3px;background:#040610;border:1px solid var(--border);border-radius:.8rem;gap:.14rem}
+.modes button{font-size:.88rem;min-height:2.2rem;padding:0 1rem;border:1px solid transparent;border-radius:.58rem;font-weight:510;color:var(--hint)}
+.modes button[aria-pressed=true]{background:linear-gradient(125deg,#1c2c39,#142231);border-color:#affde629;color:#c4fff4;box-shadow:0 2px 6px #0005}
+.modes button[aria-pressed=true] svg{color:var(--cyan)}
+.open{justify-self:end;color:#b3ffef;padding:.65rem 1.05rem;background:#83f5df0b;border:1px solid #83f5df4d;border-radius:.65rem;font-size:.9rem;font-weight:550}
+.open svg{width:1.05rem}
+#studio{display:grid;grid-template-columns:minmax(0,1fr);flex:1;min-height:0;position:relative}
+#studio.dual{grid-template-columns:minmax(min(350px,50%),var(--portion,40%)) minmax(0,1fr)}
+.pane{
+ min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;position:relative;
+ container-type:inline-size;
+ background:radial-gradient(ellipse at 48% 47%,#14253588,transparent 72%),#060910;
+}
+.pane+ .pane{background:radial-gradient(ellipse at 52% 45%,#25234277,transparent 72%),#060910}
+.dual .pane+.pane{border-left:1px solid var(--border)}
+.pane:before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,#d6e6ff26 .83px,transparent .95px);background-size:21px 21px;mask-image:linear-gradient(transparent,#000 22%,#000 79%,transparent);pointer-events:none}
+.tools{display:flex;gap:.78rem;align-items:center;justify-content:center;position:relative;padding:.94rem .63rem .35rem;font-size:.89rem;flex-wrap:wrap;z-index:1}
+.preset,.sizes,.tools button,.under button{border:1px solid var(--border);background:#111723c9;border-radius:.63rem;min-height:2.46rem}
+.preset{display:flex;position:relative;align-items:center;gap:.5rem;padding:0 .73rem;font-weight:570}
+.preset>svg:first-child{color:var(--cyan)}
+.preset .down{color:var(--hint);width:1rem}
+.preset select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.preset:focus-within,.sizes:focus-within{outline:1px solid var(--cyan)}
+.sizes{gap:0;font:500 .83rem var(--mono);color:#78849d}
+.sizes input{width:3.65rem;min-width:0;padding:.58rem .3rem;text-align:center;cursor:text;color:#e8effb;appearance:textfield;-moz-appearance:textfield}
+.sizes input::-webkit-inner-spin-button,.sizes input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.sizes input:focus{background:#87e6ff10;outline:none}
+.tools button{width:2.55rem;flex:none}
+.tools .group{gap:.44rem}
+.tools button:hover,.under button:hover,.preset:hover{background:#1b2637;border-color:#bde3ff5e}
+.viewport{position:relative;overflow:auto;overscroll-behavior:contain;display:flex;isolation:isolate;min-width:0;min-height:16rem;scrollbar-width:thin}
+.holder{margin:auto;position:relative;flex:none}
+.device{position:absolute;inset:0;--accent:#8eeedc;--r:1.1rem;--rim:6px;border-radius:var(--r);
+ background:linear-gradient(120deg,#4e5766,#d1dbe6 3%,#485463 9%,#333844 39%,#9297a6 53%,#464955 64%,#25293c 93%,#a8adba);
+ box-shadow:inset 0 0 0 1px #f5f6ff22,0 22px 47px #0008,0 0 60px #69cbff0e;
+}
+.device:before{content:"";position:absolute;inset:2px;background:#090b0f;border-radius:calc(var(--r) - 2px);box-shadow:inset 0 0 0 1px #020409}
+.screen{position:absolute;inset:var(--rim);overflow:hidden;border-radius:calc(var(--r) - var(--rim));background:#02070e;isolation:isolate;clip-path:inset(0 round calc(var(--r) - var(--rim)))}
+iframe{position:absolute;inset:0;border:0;display:block;transform-origin:0 0;background:#02070e;max-width:none;max-height:none}
+.device .side{position:absolute;width:2px;height:11%;top:26%;right:-1px;background:linear-gradient(#9da9b2,#41414b);border-radius:2px}
+.device .side:after{content:"";display:block;width:2px;height:55%;background:inherit;position:absolute;left:calc(1px - var(--shell-width));top:-55%;box-shadow:0 2.2rem 0 #495269}
+.device.landscape .side,.device.monitor .side{display:none}
+.device.monitor{--r:.83rem}
+.holder .corner{position:absolute;width:9px;height:9px;border:solid #a8d7fd5e;border-width:1px 0 0 1px;pointer-events:none}
+.tl{left:-12px;top:-12px}.tr{right:-12px;top:-12px;transform:rotate(90deg)}.bl{left:-12px;bottom:-12px;transform:rotate(-90deg)}.br{right:-12px;bottom:-12px;transform:rotate(180deg)}
+.viewport.actual .corner{display:none}
+.under{display:flex;align-items:center;justify-content:center;gap:.7rem;padding:.2rem .64rem 1rem;color:var(--hint);position:relative;font-size:.8rem}
+.under .ratio{font:500 .75rem var(--mono);color:#b9cbe0;letter-spacing:.02em;min-width:4.3em;text-align:center}
+.under button{padding:.47rem .66rem;min-height:2.15rem;background:#0c111ad9;border-color:#bdcfff25;gap:.44rem}
+.under button[aria-pressed=true]{color:var(--cyan);border-color:#74d4c282}
+.under button svg{width:1rem;height:1rem}
+footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.73rem 2.7vw max(.73rem,env(safe-area-inset-bottom));background:var(--wall);font-size:.8rem;color:var(--hint);border-top:1px solid var(--border)}
+footer span{display:flex;align-items:center;gap:.52rem}
+footer span:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+footer p{margin:0}
+@media(min-width:821px){
+ body{height:100dvh;min-height:32rem}
+ #studio{grid-template-rows:minmax(0,1fr)}
+}
+@media(max-width:1040px){.tools{gap:.44rem}.preset{gap:.37rem;padding:0 .6rem}.identity{gap:.79rem}h1{padding-left:.74rem;font-size:1rem}header{gap:.5rem}.under{gap:.43rem}}
+@media(max-width:820px){
+ header{grid-template-columns:1fr auto;padding:.86rem 4%;gap:.88rem}
+ .modes{grid-row:2;grid-column:1/-1;justify-self:center}
+ .modes button{padding:0 1.48rem}
+ #studio,#studio.dual{grid-template-columns:minmax(0,1fr)}
+ .dual .pane+.pane{border:0;border-top:1px solid var(--border)}
+ .pane{min-height:29rem;height:calc(100svh - 10.8rem)}
+ .dual .pane{height:clamp(30rem,69svh,54rem)}
+ .viewport{overscroll-behavior:auto}
+ footer{font-size:.74rem;line-height:1.45;padding-inline:5%;text-align:center;justify-content:center}
+ footer span{display:none}
+}
+@media(max-width:520px){
+ .identity img{width:3.08rem}h1{padding-left:.6rem;font-size:.89rem}.identity{gap:.5rem}
+ .open{padding:.51rem .66rem;font-size:.805rem;gap:.25rem}
+ .tools{padding:.72rem .23rem .21rem;gap:.42rem;font-size:.83rem}
+ .tools .group{gap:.33rem}.tools button{width:2.28rem}
+ .sizes input{width:3.04rem}
+ .preset{padding:0 .5rem;gap:.3rem}
+ .under{padding:.3rem .29rem .7rem;gap:.45rem}
+ .under button{font-size:.78rem;padding:.46rem .58rem}
+ .under .ratio{min-width:2.75rem}
+}
+@media(max-width:366px){
+ h1{display:none}.tools{gap:.34rem}.sizes input{width:2.8rem}.preset .down{display:none}.tools button{width:2.08rem}
+ .modes button{padding:0 .88rem}.under button svg{display:none}
+}
+@container (max-width:405px){
+ .tools{padding-inline:.25rem;gap:.4rem;font-size:.82rem}
+ .preset{padding-inline:.5rem;gap:.3rem}
+ .sizes input{width:3rem}
+ .tools button{width:2.35rem}
+ .tools .group{gap:.31rem}
+ .under{gap:.4rem;padding-inline:.25rem}
+ .under button{font-size:.78rem;padding-inline:.56rem;gap:.32rem}
+ .under .ratio{min-width:2.65rem}
+}
+@container (max-width:342px){
+ .under button svg,.preset .down{display:none}
+ .under{flex-wrap:wrap}
+ .tools{gap:.25rem}
+ .sizes input{width:2.82rem}
+ .under button{padding-inline:.43rem}
+}
+@media(max-width:820px){
+ header{padding:max(.86rem,env(safe-area-inset-top)) max(4%,env(safe-area-inset-left),env(safe-area-inset-right)) .86rem}
+}
+@media(min-width:1900px) and (min-height:1080px){
+ :root{font-size:clamp(100%,min(.9vw,1.55svh),180%)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#full{width:100vw;height:100dvh;max-width:none;max-height:none;inset:0;margin:0;padding:0;border:0;background:var(--wall)}
+#full button{height:2.75rem;width:100%;color:var(--cyan);font-size:.87rem}
+#full iframe{top:2.75rem;width:100%;height:calc(100% - 2.75rem)}
+body:has(#full[open]){overflow:hidden}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="one" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/></symbol>
+ <symbol id="two" viewBox="0 0 24 24"><rect x="2" y="4" width="8" height="16" rx="2"/><rect x="14" y="4" width="8" height="16" rx="2"/></symbol>
+ <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18.6h2"/></symbol>
+ <symbol id="tablet" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><circle cx="12" cy="18.6" r=".45"/></symbol>
+ <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+ <symbol id="rotate" viewBox="0 0 24 24"><path d="M3 10V5l-2 2m2-2 2 2M21 14v5l2-2m-2 2-2-2"/><rect x="4.5" y="7" width="15" height="10" rx="1.8" transform="rotate(39 12 12)"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.6L3 8m0-5v5h5"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 10V3h7M21 14v7h-7M3 3l7 7m4 4 7 7"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="fit" viewBox="0 0 24 24"><path d="M3 9V4h5M3 15v5h5M21 9V4h-5M21 15v5h-5"/></symbol>
+</svg>
+<header>
+ <div class="identity"><img src="__LOGO__" alt="VVB."><h1>Screen Studio</h1></div>
+ <nav class="modes" aria-label="Preview layout">
+  <button id="single" aria-pressed="false"><svg><use href="#one"/></svg>Single</button>
+  <button id="compare" aria-pressed="true"><svg><use href="#two"/></svg>Compare</button>
+ </nav>
+ <button class="open" id="open">Open portfolio<svg><use href="#arrow"/></svg></button>
+</header>
+<main id="studio"></main>
+<footer><span>Live preview</span><p>Choose a screen or edit its width and height in CSS pixels. Each preview is interactive.</p></footer>
+<dialog id="full" aria-label="Full-width portfolio"><button><svg><use href="#back"/></svg>Back to Screen Studio</button></dialog>
+<template id="pane">
+ <section class="pane">
+  <div class="tools">
+   <label class="preset"><svg><use href="#phone"/></svg><span></span><svg class="down"><use href="#down"/></svg><select></select></label>
+   <div class="group">
+    <div class="group sizes"><input inputmode="numeric" type="number" min="240" max="5120" step="1">×<input inputmode="numeric" type="number" min="240" max="5120" step="1"></div>
+    <button class="rotate"><svg><use href="#rotate"/></svg></button>
+   </div>
+  </div>
+  <div class="viewport">
+   <div class="holder"><div class="device"><i class="side"></i><div class="screen"></div></div>
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+   </div>
+  </div>
+  <div class="under">
+   <button class="restart"><svg><use href="#back"/></svg>Replay</button>
+   <span class="ratio"></span>
+   <button class="actual" aria-pressed="false"><svg><use href="#fit"/></svg><span>Actual size</span></button>
+   <button class="solo"><svg><use href="#expand"/></svg>Focus</button>
+  </div>
+ </section>
+</template>
+<script>
+const site=__PORTFOLIO__;
+
+
+const app=site.replace('<head>','<head><base href="about:srcdoc">');
+const studio=document.querySelector('#studio'),single=document.querySelector('#single'),compare=document.querySelector('#compare');
+const launch=document.querySelector('#open'),full=document.querySelector('#full');
+launch.onclick=()=>{
+ full.showModal();
+ const f=document.createElement('iframe');f.title='Full-width portfolio';f.srcdoc=app;
+ full.append(f);screens.forEach(v=>v.show(false));
+};
+full.querySelector('button').onclick=()=>full.close();
+full.onclose=()=>{full.querySelector('iframe')?.remove();layout()};
+const groups=[
+ ['Phones','phone',[['Small phone',320,568],['Compact',360,800],['iPhone SE',375,667],['iPhone',390,844],['Phone Pro',393,852],['Android',412,915],['Pro Max',430,932],['Folded',344,882]]],
+ ['Tablets & split screens','tablet',[['Split view',504,768],['Tablet',800,1280],['iPad mini',744,1133],['iPad',768,1024],['iPad Air',1180,820],['iPad Pro',1024,1366],['Foldable',884,1104]]],
+ ['Computers','monitor',[['Laptop',1366,768],['Desktop',1440,900],['Full HD',1920,1080],['Wide',2560,1440],['Ultrawide',3440,1440],['4K',3840,2160]]]
+];
+const presets=new Map();
+let split=innerWidth>820,active=0;
+function pane(n,initial){
+ const node=document.querySelector('#pane').content.firstElementChild.cloneNode(true);
+ const get=s=>node.querySelector(s),preset=get('select'),icon=get('.preset use'),caption=get('.preset span');
+ const [width,height]=node.querySelectorAll('input'),actual=get('button.actual'),rot=get('.rotate'),replay=get('.restart'),solo=get('.solo');
+ const dev=get('.device'),stage=get('.viewport'),holder=get('.holder'),screen=get('.screen'),ratio=get('.ratio');
+ const label='Preview '+(n+1);
+ let w,h,kind,fit=true,frame=null,named=initial;
+ for(const [group,style,entries] of groups){
+  const opt=document.createElement('optgroup');
+  opt.label=group;
+  for(const [name,x,y] of entries){
+   presets.set(name,{kind:style,w:x,h:y});
+   opt.append(new Option(name+'  ·  '+x+' × '+y,name));
+  }
+  preset.append(opt);
+ }
+ preset.append(new Option('Custom size','Custom'));
+ node.setAttribute('aria-label',label);
+ for(const [el,title] of [[preset,'Choose device'],[rot,'Rotate screen'],[width,'Width'],[height,'Height'],[solo,'Focus this preview'],[replay,'Replay from the beginning']]){
+  el.setAttribute('aria-label',title+' · '+label);el.title=title;
+ }
+ function render(){
+  if(node.hidden||!stage.clientWidth||!stage.clientHeight||!w||!h)return;
+  const rim=Math.max(4,Math.min(8,Math.floor(stage.clientWidth/52))),extra=fit?33:0;
+  const scale=fit?Math.max(.01,Math.min(1,(stage.clientWidth-2*rim-extra)/w,(stage.clientHeight-2*rim-extra)/h)):1;
+  const outer=w*scale+rim*2;
+  holder.style.width=outer+'px';holder.style.height=h*scale+rim*2+'px';
+  dev.className='device '+kind+(w>h?' landscape':'');
+  dev.style.setProperty('--shell-width',outer+'px');
+  dev.style.setProperty('--rim',rim+'px');
+  dev.style.setProperty('--r',Math.max(11,Math.min(36,Math.min(w,h)*scale*(kind==='phone' ? .095 : kind==='tablet' ? .048 : .018)))+'px');
+  if(frame){
+   if(+frame.width!==w)frame.width=w;
+   if(+frame.height!==h)frame.height=h;
+   frame.style.transform='scale('+scale+')';
+  }
+  ratio.textContent=Math.round(100*scale)+'%';
+  ratio.title='Display scale';
+  actual.querySelector('span').textContent=fit?'Actual size':'Fit screen';
+  actual.setAttribute('aria-pressed',String(!fit));
+  stage.classList.toggle('actual',!fit);
+  if(fit)stage.scrollLeft=stage.scrollTop=0;
+ }
+ function start(){
+  const fresh=document.createElement('iframe');
+  fresh.title=label+' · '+named;fresh.width=w;fresh.height=h;
+  fresh.srcdoc=app;
+  screen.replaceChildren(fresh);frame=fresh;render();
+ }
+ function setSize(x,y,name){
+  w=x;h=y;named=name;
+  kind=presets.get(name)?.kind||(Math.min(w,h)<500?'phone':Math.min(w,h)<970&&Math.max(w,h)<1400?'tablet':'monitor');
+  width.value=w;height.value=h;preset.value=name;caption.textContent=name;
+  icon.setAttribute('href','#'+kind);
+  if(frame)frame.title=label+' · '+name;
+  render();
+ }
+ const number=(x,fallback)=>x===''?fallback:Math.max(240,Math.min(5120,Math.round(Number(x))||fallback));
+ function update(){
+  const x=number(width.value,w),y=number(height.value,h);
+  setSize(x,y,x===w&&y===h?named:'Custom');layout();
+ }
+ for(const input of [width,height]){
+  input.onfocus=()=>input.select();input.onchange=update;
+  input.onkeydown=e=>{
+   if(e.key==='Enter'){input.blur()}
+   if(e.key==='Escape'){input.value=input===width?w:h;input.blur()}
+  };
+ }
+ preset.onchange=()=>{
+  const p=presets.get(preset.value);
+  if(p){setSize(p.w,p.h,preset.value);layout()}
+  else{setSize(w,h,'Custom');width.focus()}
+ };
+ rot.onclick=()=>{setSize(h,w,named);layout()};
+ actual.onclick=()=>{fit=!fit;render()};
+ replay.onclick=start;
+ solo.onclick=()=>{active=n;split=false;layout()};
+ node.addEventListener('focusin',()=>active=n);
+ const initialSize=presets.get(initial);
+ setSize(initialSize.w,initialSize.h,initial);
+ studio.append(node);
+ new ResizeObserver(render).observe(stage);
+ return {
+  ratio:()=>w/h,
+  show(visible){
+   node.hidden=!visible;solo.hidden=!split;
+   if(visible&&!frame)start();
+   else if(!visible&&frame){frame.remove();frame=null}
+   if(visible)render();
+  }
+ };
+}
+const screens=[pane(0,'iPhone'),pane(1,'iPad Air')];
+function layout(){
+ if(full.open)return;
+ studio.classList.toggle('dual',split);
+ single.setAttribute('aria-pressed',String(!split));compare.setAttribute('aria-pressed',String(split));
+ const a=screens[0].ratio(),b=screens[1].ratio();
+ const min=Math.min(.5,Math.max(350,22*parseFloat(getComputedStyle(document.documentElement).fontSize))/Math.max(1,studio.clientWidth));
+ const share=Math.min(1-min,Math.max(min,Math.sqrt(a)/(Math.sqrt(a)+Math.sqrt(b))));
+ studio.style.setProperty('--portion',share*100+'%');
+ screens.forEach((screen,i)=>screen.show(split||i===active));
+}
+single.onclick=()=>{split=false;layout()};
+compare.onclick=()=>{split=true;layout()};
+window.addEventListener('resize',layout);
+layout();
+</script>
+</body>
+</html>

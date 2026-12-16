@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en" class="unveil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#02080d">
+<title>Veera Varma Bommagani — Portfolio</title>
+<meta name="description" content="Veera Varma Bommagani, aspiring software engineer and AI/ML enthusiast at NIT Warangal. Explore LabelIQ, competitive programming milestones, skills and education.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" as="font" href="assets/dm-sans.woff2" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="style.css">
+<script defer src="three.js"></script>
+<script defer src="app.js"></script>
+<script defer src="tree.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="silk" viewBox="0 0 32 32"><path d="M25 5C19 3 10 5 8 11c-2 5 0 9 5 11l-1 6 4-3 5 2-2-5c-6-2-6-5-5-7 2-4 7-3 11-10Z"/><path d="M8 12 3 16l5 .7m7-3 3 4 1-6m2-5v.4M10.5 11.5q-2 4.5 2 8"/></symbol>
+ <symbol id="cube" viewBox="0 0 24 24"><path d="m12 1.8 9 5.1v10.2l-9 5.1-9-5.1V6.9L12 1.8zm0 10.3v10M3 6.9l9 5.2 9-5.2M7.6 4.3l8.9 5.1"/></symbol>
+ <symbol id="bloom-icon" viewBox="0 0 24 24"><path d="M12 4v3m0 10v3M4 12h3m10 0h3M6.3 6.3l2.1 2.1m7.2 7.2 2.1 2.1m0-11.4-2.1 2.1m-7.2 7.2-2.1 2.1"/><circle cx="12" cy="12" r="2.3"/><circle cx="12" cy="2" r=".7"/><circle cx="12" cy="22" r=".7"/><circle cx="2" cy="12" r=".7"/><circle cx="22" cy="12" r=".7"/></symbol>
+ <symbol id="aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.3"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+ <symbol id="sprout" viewBox="0 0 24 24"><path d="M12 21V9m0 9Q5 18 5 11m7 5q7 0 7-8"/><circle cx="5" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="19" cy="6" r="2"/></symbol>
+ <symbol id="fit" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+ <symbol id="rotate" viewBox="0 0 24 24"><path d="M7.3 8.2 11 5 7.4 2M11 5C5 5 1.8 8.5 1.8 12.5c0 3.9 4.6 6.8 10.2 6.8s10.2-2.9 10.2-6.8c0-2.8-2.5-5.3-6-6.5"/><path d="M12 9v6"/></symbol>
+ <symbol id="drag" viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="10" ry="4"/><path d="M12 3v8m0 4v6"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.4"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+ <symbol id="phone" viewBox="0 0 24 24"><path d="M6 3H4C1 3 3 11 8 16s13 7 13 4v-3l-5-3-2 2c-3-1.6-5-4-6-6l2-2-2-5Z"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header id="header">
+ <div class="nav-wrap">
+ <a href="#home" class="brand" title="Back to top · Replay the opening at home" aria-label="Veera Varma Bommagani, home"><img src="assets/mark.svg" width="73" height="34" alt="VVB."></a>
+ <nav id="nav" aria-label="Main navigation">
+  <a href="#about">About</a><a href="#coding">Coding</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#achievements">Highlights</a><a href="#education">Education</a>
+ </nav>
+ <div class="actions">
+ <button id="bloom-again" type="button" aria-label="Bloom"><svg aria-hidden="true"><use href="#bloom-icon"/></svg>Bloom</button><button class="icon-btn open-lab" title="Enter 3D view" aria-haspopup="dialog" aria-label="Open 3D tree"><svg><use href="#cube"/></svg></button><a class="contact-btn" aria-label="Contact" href="#contact"><svg><use href="#mail"/></svg>Contact</a>
+ <button id="menu" class="icon-btn" aria-label="Open navigation" aria-controls="nav" aria-expanded="false"><i></i><i></i></button></div>
+ </div>
+</header>
+<div id="forest">
+ <div id="panorama" aria-hidden="true"><canvas id="valley"></canvas><canvas id="lake"></canvas></div><canvas id="wind" aria-hidden="true"></canvas><div class="horizon"></div><div class="beam" aria-hidden="true"></div>
+ <canvas id="silk-wake" aria-hidden="true"></canvas><div id="stage">
+  <canvas id="tree" aria-describedby="guide-koi" role="group" tabindex="0" aria-label="Interactive 3D tree. Click or press Enter to enlarge. Drag or use arrow keys to rotate. Home resets the view."></canvas>
+  <canvas id="garden-air" aria-hidden="true"></canvas>
+  <nav id="branches" aria-label="Explore the branches"></nav>
+  <div class="branch-info" aria-hidden="true"><small></small><strong></strong></div>
+ </div>
+</div>
+<div id="chapter-trace" aria-hidden="true"><i></i></div>
+<main id="main">
+<section id="home" aria-labelledby="name">
+ <div class="intro">
+  <p class="eyebrow"><span>NIT Warangal</span><b></b><time datetime="2029">Class of 2029</time></p>
+  <h1 id="name"><b>Veera Varma</b> <span>Bommagani<span aria-hidden="true" class="period">.</span><svg class="flourish" viewBox="0 0 268 50" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="pen" x1="0" y1="0" x2="1" y2="0">
+   <stop stop-color="currentColor" stop-opacity="0"/><stop offset=".35" stop-color="currentColor"/>
+   <stop offset=".74" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+  </linearGradient>
+ </defs>
+ <g stroke="url(#pen)" stroke-width="1.35">
+  <path pathLength="1" d="M1 38C63 14 218 9 220 33C222 48 136 45 155 31C171 21 220 22 266 11"/>
+  <path pathLength="1" stroke-width=".72" d="M25 38C110 11 228 30 265 10"/>
+ </g>
+ <path class="nib" stroke="none" fill="currentColor" d="M224 18Q229 10 236 10Q232 16 224 18M228 19Q238 15 244 21Q235 23 228 19"/>
+</svg></span></h1>
+  <p class="role"><span class="phrase">Aspiring software engineer.</span> Problem solver. <br>AI/ML enthusiast.</p>
+  <div class="cta-set">
+   <button class="primary" id="explore" aria-label="Enter 3D view" title="Enter 3D view" aria-haspopup="dialog"><svg><use href="#cube"/></svg>Enter 3D view</button>
+   <button type="button" id="take-flight" aria-haspopup="dialog" aria-controls="flight"><svg viewBox="0 0 36 32" aria-hidden="true"><path fill="currentColor" stroke="none" d="M1 6 17 19 12 24 14 19Z M2 4 20 13 31 1 26 13 35 8 28 18 21 19 12 29 17 19Z"/><path d="M12 29 21 15 31 1M2 4 18 17" stroke="#102733" stroke-width=".85"/></svg><span>Take flight</span></button>
+   <div class="profiles">
+   <a class="social" href="https://github.com/Bommaganiveeravarma01" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><img src="assets/github.svg" alt=""></a>
+   <a class="social" href="https://www.linkedin.com/in/veera-varma-bommagani-98b41b439/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><img src="assets/linkedin.svg" alt=""></a>
+   <a class="social" href="https://leetcode.com/u/Veeravarma16/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode" title="LeetCode"><img src="assets/leetcode.svg" alt=""></a>
+   </div>
+  </div>
+  <div class="season-dial" role="group" aria-label="Seasons">
+   <div class="season-names">
+    <button type="button" data-season="0" aria-pressed="true" aria-label="Spring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 10C3.5 4.7 13-1 14.4 4a7 7 0 0 1-1 5c6-6 11 2.1 6.7 4a6 6 0 0 1-5.1 0c7 3.7 1.2 10.2-2.1 7.1A7 7 0 0 1 11 15c-2 7.3-10.2 4.1-8 .2A7 7 0 0 1 8.7 12C1.6 12.5 1.4 4 5.8 5.2 7.6 5.7 9 7.9 10 10Z"/><circle cx="11.5" cy="11.6" r="1.6"/></svg>Spring</button>
+    <button type="button" data-season="1" aria-pressed="false" aria-label="Summer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2m11.2 11.2 2.2 2.2M4.2 19.8l2.2-2.2M17.6 6.4l2.2-2.2"/></svg>Summer</button>
+    <button type="button" data-season="2" aria-pressed="false" aria-label="Autumn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18C.5 5 16 6 20 2c0 6 2.4 18.7-13 16M3 22l13-13m-5 5V9m-2 7h5"/></svg>Autumn</button>
+    <button type="button" data-season="3" aria-pressed="false" aria-label="Winter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M3 6.5l18 11m0-11-18 11M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4-1-1-4m12 0-1 4 4 1M3 14l4 1-1 4m12 0-1-4 4-1"/></svg>Winter</button>
+   </div>
+   <div class="season-rule">
+    <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+    <span class="sun-pin" aria-hidden="true"></span>
+    <input type="range" min="0" max="3" value="0" step="0.01" aria-label="Move through the seasons" aria-valuetext="Spring">
+   </div>
+  </div>
+
+ </div>
+ <button id="perch" type="button" aria-label="Butterfly, preview About" aria-pressed="false"></button>
+ <span class="sr" id="perch-note" role="status"></span>
+ <div class="dock">
+  <div class="media-btns">
+   <button id="sound" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
+   <button class="icon-btn motion" aria-label="Pause motion" title="Pause motion"><svg><use href="#pause"/></svg></button>
+   <div class="light-picker" role="group" aria-label="Tree lighting">
+    <button type="button" data-mode="aurora" aria-label="Aurora lighting" title="Aurora" aria-pressed="true"></button>
+    <button type="button" data-mode="orchid" aria-label="Orchid lighting" title="Orchid" aria-pressed="false"></button>
+    <button type="button" data-mode="solstice" aria-label="Solstice lighting" title="Solstice" aria-pressed="false"></button>
+    <button type="button" data-mode="walnut" aria-label="Walnut brown tree" title="Walnut brown tree" aria-pressed="false"></button>
+    <span class="light-name" aria-hidden="true">Aurora</span>
+   </div>
+  </div>
+  <a class="scroll" href="#about"><span class="mouse"></span>Scroll to explore</a>
+  <div class="tree-tools">
+   <button id="play-tree" type="button" title="Play the tree like a harp" aria-label="Play tree" aria-controls="harp" aria-haspopup="dialog"><svg viewBox="0 0 34 28" aria-hidden="true"><path d="M3 14V9q12 10 28-6l-4 21H7L3 9m7 4v10m5-10v10m5-12v12m5-15v15M5 25h24"/></svg>Play tree</button>
+   <button class="drag-hint"><svg><use href="#drag"/></svg><span>Click to expand · </span>Drag to rotate</button>
+   <button type="button" class="call-koi" aria-label="Call koi" title="Call koi or hold the tree to guide them" aria-pressed="false"><svg aria-hidden="true"><use href="#silk"/></svg><span>Call koi</span></button>
+   <button id="bloom" aria-label="Bloom"><svg><use href="#bloom-icon"/></svg>Bloom</button>
+  </div>
+ </div>
+</section>
+<div class="deep">
+<section id="about" class="panel" aria-labelledby="about-title">
+ <div class="split">
+  <div>
+   <p class="eyebrow"><i class="folio" aria-hidden="true"></i>About me</p>
+   <h2 id="about-title">I like solving problems and building <span class="phrase">intelligent systems.</span></h2>
+   <p class="lead">I'm exploring the intersection of software engineering and artificial intelligence, understanding how systems work, how models learn, and how AI can solve real-world problems.</p>
+   <a class="minor" href="#education"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v7"/></svg>Minor in Computer Science and Engineering</a>
+   <ul class="interests">
+    <li><strong>Solve problems</strong><span>Competitive programming, data structures and algorithms.</span></li>
+    <li><strong>Build systems</strong><span>Backend engineering, APIs and scalable software architecture.</span></li>
+    <li><strong>Engineer intelligence</strong><span>Machine learning, deep learning and generative AI.</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+<section id="coding" class="panel" aria-labelledby="coding-title">
+ <p class="eyebrow"><i class="folio" aria-hidden="true"></i>Competitive programming.</p>
+ <div class="split">
+  <div><h2 id="coding-title">Problem solving <span class="phrase">&amp; algorithms</span></h2>
+   <p class="lead">I’ve solved <strong>350+ problems</strong> on LeetCode and also practice on Codeforces and HackerRank.</p>
+   <p>I practice in C++, exploring how the right data structure can make a solution simpler or faster.</p>
+  </div>
+  <div class="list">
+  <a href="https://leetcode.com/u/Veeravarma16/" target="_blank" rel="noopener noreferrer"><img src="assets/leetcode.svg" alt=""><strong>LeetCode</strong><span>@Veeravarma16</span></a>
+  <a href="https://codeforces.com/profile/bommaganiVeeraVarma" target="_blank" rel="noopener noreferrer"><img src="assets/codeforces.svg" alt=""><strong>Codeforces</strong><span>@bommaganiVeeraVarma</span></a>
+  <a href="https://www.hackerrank.com/profile/bveeravarma257" target="_blank" rel="noopener noreferrer"><img src="assets/hackerrank.svg" alt=""><strong>HackerRank</strong><span>@bveeravarma257</span></a>
+  </div>
+ </div>
+ <div id="practice-milestones">
+  <h3>Practice milestones.</h3>
+  <ul class="badges">
+  <li><button class="badge" aria-haspopup="dialog"><img width="124" height="124" src="assets/leetcode-50-days.png" loading="lazy" alt=""><strong>50 Days Badge 2026</strong><span>Annual milestone</span></button></li>
+  <li><button class="badge" aria-haspopup="dialog"><img width="124" height="124" src="assets/leetcode-100-days.png" loading="lazy" alt=""><strong>100 Days Badge 2026</strong><span>Annual milestone</span></button></li>
+  <li><button class="badge" aria-haspopup="dialog"><img width="124" height="124" src="assets/leetcode-october.png" loading="lazy" alt=""><strong>October LeetCoding Challenge Badge</strong><span>Monthly challenge</span></button></li>
+  <li><button class="badge" aria-haspopup="dialog"><img width="124" height="124" src="assets/leetcode-200-days.png" loading="lazy" alt=""><strong>200 Days Badge 2026</strong><span>Annual milestone</span></button></li>
+  </ul>
+ </div>
+</section>
+<section id="skills" class="panel" aria-labelledby="skills-title">
+ <div class="split">
+  <div>
+   <p class="eyebrow"><i class="folio" aria-hidden="true"></i>Technical skills</p>
+   <h2 id="skills-title">From algorithms <span class="phrase">to intelligent systems.</span></h2>
+   <p class="lead">I use C++ for problem-solving and JavaScript for software development, while working towards building intelligent, scalable AI-powered applications.</p>
+
+  </div>
+  <ul class="tech" aria-label="Choose a skill to illuminate its branch">
+   <li><button aria-pressed="true"><img alt="" src="assets/cplusplus.svg"><span class="skill-text"><strong>C++</strong><span>Algorithms &amp; data structures</span></span></button></li>
+   <li><button aria-pressed="false"><img alt="" src="assets/javascript.svg"><span class="skill-text"><strong>JavaScript</strong><span>Programming &amp; application logic</span></span></button></li>
+   <li><button aria-pressed="false"><img alt="" src="assets/nodedotjs.svg"><span class="skill-text"><strong>Node.js</strong><span>Backend engineering</span></span></button></li>
+   <li><button aria-pressed="false"><img alt="" src="assets/python.svg"><span class="skill-text"><strong>Python</strong><span>AI &amp; machine learning</span></span></button></li>
+   <li><button aria-pressed="false"><img alt="" src="assets/generative-ai.svg"><span class="skill-text"><strong>Generative AI</strong><span>LLMs, RAG &amp; AI agents</span></span></button></li>
+   <li><button aria-pressed="false"><img alt="" src="assets/system-design.svg"><span class="skill-text"><strong>System Design</strong><span>Scalable &amp; reliable systems</span></span></button></li>
+  </ul>
+ </div>
+</section>
+<section id="work" class="panel" aria-labelledby="work-title">
+ <div class="split">
+  <div>
+   <p class="eyebrow"><i class="folio" aria-hidden="true"></i>Featured project</p>
+   <h2 id="work-title">Label<span class="phrase">IQ</span></h2>
+   <p class="lead">Team DEVVVs built LabelIQ, an AI-assisted tool for checking whether product labels meet legal metrology requirements.</p>
+   <p>OCR extracts the text, computer vision checks font size, and the tool generates a compliance report for human review.</p>
+   <div class="award"><strong>Smart India Hackathon 2026</strong><span>NIT Warangal shortlisted Team DEVVVs in its internal round.</span></div>
+   <a class="primary" href="https://github.com/Bommaganiveeravarma01/LabelIQ" target="_blank" rel="noopener noreferrer"><img src="assets/github.svg" alt="">View repository</a>
+  </div>
+  <div class="lab" data-step="0">
+<svg class="carton" viewBox="0 0 226 192" aria-hidden="true" focusable="false" stroke-width="1" stroke="none">
+ <defs>
+  <radialGradient id="lqHalo"><stop stop-color="currentColor" stop-opacity=".24"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+  <linearGradient id="lqFront" x2=".5" y2="1"><stop stop-color="#657997"/><stop offset=".21" stop-color="#354c67"/><stop offset=".66" stop-color="#1c2847"/><stop offset="1" stop-color="#363759"/></linearGradient>
+  <linearGradient id="lqSide" x2="1" y2=".7"><stop stop-color="#36445c"/><stop offset=".32" stop-color="#20233b"/><stop offset="1" stop-color="#0a182b"/></linearGradient>
+  <linearGradient id="lqPaper" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="var(--first)"/><stop offset="1" stop-color="currentColor"/></linearGradient>
+  <linearGradient id="scanWash" x2="0" y2="1"><stop stop-color="#a4faff" stop-opacity="0"/><stop offset="1" stop-color="#97ffef" stop-opacity=".53"/></linearGradient>
+  <pattern id="lqBars" width="11" height="14" patternUnits="userSpaceOnUse">
+   <path d="M1 0V14M4 0V14M9 0V14" stroke="#172039" stroke-width="1.15"/><path d="M6 0V14" stroke="#172039" stroke-width="2"/>
+  </pattern>
+  <pattern id="lqUnits" width="4" height="4" patternUnits="userSpaceOnUse">
+   <path d="M0 .5H3" stroke="#efffff" stroke-width=".78"/>
+  </pattern>
+ </defs>
+ <ellipse cx="111" cy="94" rx="110" ry="96" fill="url(#lqHalo)"/>
+ <g fill="none" stroke="currentColor">
+  <path d="M16 126L126 171L212 121M15 138L126 183L212 133" opacity=".21" stroke-dasharray="2 5"/>
+  <path d="M33 141V44L90 11L192 34V132" opacity=".44" stroke-dasharray="2 6"/>
+  <path d="M33 64V44L55 32M169 29L192 34V54" opacity=".76"/>
+ </g>
+ <g class="parcel">
+  <path d="M48 140L145 162L182 133L84 112Z" fill="#040a18" opacity=".56" transform="translate(0 8)"/>
+  <path d="M139 68L181 41V137L139 164Z" fill="url(#lqSide)" stroke="currentColor"/>
+  <path d="M45 48L87 21L181 41L139 68Z" fill="url(#lqPaper)" stroke="#f2f8ff"/>
+  <path d="M65 35L159 55M74 29L168 49" stroke="#343056" stroke-width=".75" opacity=".47"/>
+  <path d="M66 35L74 29L168 49L159 55V71L163 66L168 66V49L159 55Z" fill="#8a879f" opacity=".72"/>
+  <path d="M156 78L168 70M156 82L175 70M156 86L173 75M156 91L168 83M156 118L175 106M156 122L175 110M156 126L165 120" stroke="#acbfdb" stroke-width="1.4" opacity=".72"/>
+  <g transform="matrix(1 .21277 0 1 45 48)">
+   <rect width="94" height="96" fill="url(#lqFront)" stroke="url(#lqPaper)"/>
+   <path d="M0 4H94M4 96V0" stroke="white" opacity=".28"/>
+   <rect x="14" y="12" width="67" height="74" rx="3" fill="#040d1a" opacity=".52"/>
+   <rect x="13" y="10" width="67" height="74" rx="3" fill="url(#lqPaper)"/>
+   <g stroke="#18233a" stroke-width="2.25">
+    <path d="M37 19H71M37 24H57" stroke-width="3.4"/>
+    <path d="M21 37H66M21 42H72M21 47H60M21 52H47"/>
+   </g>
+   <path d="M25 18L30 23L25 28L20 23Z" stroke="#172138" stroke-width="2" fill="none"/>
+   <rect x="20" y="61" width="51" height="14" fill="url(#lqBars)"/>
+   <g class="scan">
+    <path d="M9 20V7H22M71 7H84V20M84 75V88H71M22 88H9V75" stroke="#bafff7" stroke-width="1.6" fill="none"/>
+    <g class="scan-light">
+     <path d="M-4 19H99V49H-4Z" fill="url(#scanWash)"/>
+     <path d="M-4 49H99" stroke="#24ffe0" stroke-width="5" opacity=".54"/><path d="M-4 49H99" stroke="#f5ffff" stroke-width="1.7"/>
+    </g>
+   </g>
+   <g class="measure-type">
+    <rect x="17" y="32" width="59" height="24" fill="#192440" stroke="#fff" stroke-width="1.5"/>
+    <path d="M23 51L28 37H31L36 51M25 46H34M41 42C43 39 50 39 50 44V51M50 45C35 43 40 56 50 49" stroke="currentColor" stroke-width="2.3" fill="none"/>
+    <path d="M56 37H92M56 51H92" stroke="white" stroke-width=".8" stroke-dasharray="3 2"/>
+    <path d="M64 37V51M61 40L64 37L67 40M61 48L64 51L67 48" stroke="white" fill="none"/>
+   </g>
+  </g>
+ </g>
+ <g class="measure-type">
+  <rect x="134" y="52" width="18" height="104" rx="2" fill="#0f1833" stroke="currentColor"/>
+  <rect x="134" y="55" width="6" height="98" fill="url(#lqUnits)"/>
+  <path d="M134 64H143M134 80H143M134 96H143M134 112H143M134 128H143M134 144H143" stroke="#fff"/>
+ </g>
+ <g class="report">
+  <path d="M107 47L172 31L196 48V142L107 164Z" fill="#091427" stroke="#030811" stroke-width="6" opacity=".42"/>
+  <path d="M107 47L172 31L196 48V142L107 164Z" fill="url(#lqPaper)" stroke="#fcfbff"/>
+  <path d="M172 31V54L196 48Z" fill="#879ebd"/>
+  <g transform="matrix(1 -.245 0 1 119 62)" stroke="#243650">
+   <path d="M1 0H40" stroke-width="5"/><path d="M0 10H51M0 14H26" stroke-width="2"/>
+   <path d="M0 25L3 28L9 21M0 39L3 42L9 35M0 53L3 56L9 49" stroke-width="2.5" fill="none"/>
+   <path d="M17 25H54M17 39H61M17 53H49M0 71H64M0 76H53" stroke-width="2.4"/>
+  </g>
+  <g class="verified">
+   <circle cx="181" cy="128" r="25" fill="#0c2732" stroke="#ecffff" stroke-width="2"/>
+   <circle cx="181" cy="128" r="20" fill="none" stroke="#8cffdc" stroke-dasharray="1 3"/>
+   <path d="M170 128L178 136L193 119" fill="none" stroke="#9cffdd" stroke-width="4"/>
+  </g>
+ </g>
+</svg>
+   <div class="steps" role="group" aria-label="Explore the LabelIQ workflow">
+    <button aria-pressed="true">Extract label text</button><button aria-pressed="false">Check font size</button><button aria-pressed="false">Generate report</button><button aria-pressed="false">Human verification</button>
+   </div>
+   <p id="step-info" aria-live="polite">OCR reads the text printed on the product label.</p>
+  </div>
+ </div>
+</section>
+<div class="history">
+ <section class="panel" id="achievements" aria-labelledby="achievements-title">
+  <p class="eyebrow"><i class="folio" aria-hidden="true"></i>Highlights</p>
+  <h2 id="achievements-title">Hackathons <span class="phrase">&amp; achievements.</span></h2>
+  <div class="records"><a href="#work"><strong>SIH 2026 internal-round shortlist</strong><span>NIT Warangal · Team DEVVVs · LabelIQ</span></a><a href="#practice-milestones"><strong>4 LeetCode badges</strong><span>3 annual milestones and the October challenge</span></a></div>
+ </section>
+ <section class="panel" id="education" aria-labelledby="education-title">
+  <p class="eyebrow"><i class="folio" aria-hidden="true"></i>Education</p>
+  <h2 id="education-title">NIT <span class="phrase">Warangal.</span></h2>
+  <p>Engineering undergraduate · Class of 2029</p>
+  <dl class="records"><div><dt>Minor</dt><dd>Computer Science and Engineering</dd></div><div><dt>Degree</dt><dd>Materials and Metallurgical Engineering</dd></div></dl>
+ </section>
+</div>
+</div>
+<section id="contact" aria-labelledby="contact-title">
+ <div class="panel">
+ <p class="eyebrow"><i class="folio" aria-hidden="true"></i>Contact</p>
+ <h2 id="contact-title">Find me <span class="phrase">online.</span></h2>
+ <p class="lead">Explore my work on GitHub or get in touch directly.</p>
+ <div class="links">
+  <a href="https://github.com/Bommaganiveeravarma01" target="_blank" rel="noopener noreferrer"><img src="assets/github.svg" alt="">GitHub</a>
+  <a href="https://www.linkedin.com/in/veera-varma-bommagani-98b41b439/" target="_blank" rel="noopener noreferrer"><img src="assets/linkedin.svg" alt="">LinkedIn</a>
+ </div>
+ <div class="direct">
+ <div><a href="mailto:bveeravarma257@gmail.com"><svg><use href="#mail"/></svg><span><small>Email</small>bveeravarma257@gmail.com</span></a><button class="copy icon-btn" aria-label="Copy email address"><svg><use href="#copy"/></svg></button></div>
+ <div><a href="tel:+918309870208"><svg><use href="#phone"/></svg><span><small>Phone</small>+91 8309870208</span></a><button class="copy icon-btn" aria-label="Copy phone number"><svg><use href="#copy"/></svg></button></div>
+ </div>
+ </div>
+</section>
+</main>
+<footer><span>Veera Varma Bommagani</span><a href="#home">Back to top</a></footer>
+<dialog id="explorer" aria-label="Interactive tree view">
+ <div class="lab-head">
+  <div class="lab-title"><svg><use href="#cube"/></svg>Tree view</div>
+  <div class="season-view">  <div class="season-dial" role="group" aria-label="Seasons">
+   <div class="season-names">
+    <button type="button" data-season="0" aria-pressed="true" aria-label="Spring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 10C3.5 4.7 13-1 14.4 4a7 7 0 0 1-1 5c6-6 11 2.1 6.7 4a6 6 0 0 1-5.1 0c7 3.7 1.2 10.2-2.1 7.1A7 7 0 0 1 11 15c-2 7.3-10.2 4.1-8 .2A7 7 0 0 1 8.7 12C1.6 12.5 1.4 4 5.8 5.2 7.6 5.7 9 7.9 10 10Z"/><circle cx="11.5" cy="11.6" r="1.6"/></svg>Spring</button>
+    <button type="button" data-season="1" aria-pressed="false" aria-label="Summer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2m11.2 11.2 2.2 2.2M4.2 19.8l2.2-2.2M17.6 6.4l2.2-2.2"/></svg>Summer</button>
+    <button type="button" data-season="2" aria-pressed="false" aria-label="Autumn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18C.5 5 16 6 20 2c0 6 2.4 18.7-13 16M3 22l13-13m-5 5V9m-2 7h5"/></svg>Autumn</button>
+    <button type="button" data-season="3" aria-pressed="false" aria-label="Winter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M3 6.5l18 11m0-11-18 11M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4-1-1-4m12 0-1 4 4 1M3 14l4 1-1 4m12 0-1-4 4-1"/></svg>Winter</button>
+   </div>
+   <div class="season-rule">
+    <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+    <span class="sun-pin" aria-hidden="true"></span>
+    <input type="range" min="0" max="3" value="0" step="0.01" aria-label="Move through the seasons" aria-valuetext="Spring">
+   </div>
+  </div>
+
+
+   <button id="save-scene" title="Save scene as PNG" aria-label="Save scene as PNG">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13.4" r="4.25"/><path d="M18.7 10h.1"/></svg>
+    <span>Save scene</span>
+   </button>
+   <span class="print-state" role="status" aria-live="polite"></span>
+  </div>
+  <div class="light-picker" role="group" aria-label="Tree lighting">
+    <button type="button" data-mode="aurora" aria-label="Aurora lighting" title="Aurora" aria-pressed="true"></button>
+    <button type="button" data-mode="orchid" aria-label="Orchid lighting" title="Orchid" aria-pressed="false"></button>
+    <button type="button" data-mode="solstice" aria-label="Solstice lighting" title="Solstice" aria-pressed="false"></button>
+    <button type="button" data-mode="walnut" aria-label="Walnut brown tree" title="Walnut brown tree" aria-pressed="false"></button>
+    <span class="light-name" aria-hidden="true">Aurora</span>
+   </div>
+  <button id="view-switch"><svg><use href="#fit"/></svg><span>Full tree</span></button>
+  <button class="exit-view" autofocus><span>Exit 3D view</span><svg><use href="#cross"/></svg></button>
+ </div>
+ <div id="display"></div>
+ <div class="bearing" aria-hidden="true"><b></b></div>
+ <div class="call-wrap"><button type="button" class="call-koi" aria-label="Call koi" title="Call koi or hold the tree to guide them" aria-pressed="false"><svg aria-hidden="true"><use href="#silk"/></svg><span>Call koi</span></button></div>
+ <div class="spin-hint"><svg><use href="#drag"/></svg>Drag to rotate</div>
+ <svg id="routes" aria-hidden="true"></svg>
+ <nav id="destinations" aria-label="Preview a branch"></nav>
+ <div class="preview" aria-live="polite" aria-atomic="true">
+  <div class="readout"><h2></h2><p></p></div>
+  <a id="visit" class="primary" href="#about">Open section</a>
+ </div>
+ <div class="lab-controls">
+  <label>Zoom<input id="scale" type="range" min="65" max="200" value="100"></label>
+  <button id="center" title="Reset the tree view" aria-label="Reset tree view"><svg><use href="#aim"/></svg><span>Reset</span></button>
+  <button id="spin" aria-pressed="false" aria-label="Auto-rotate" title="Auto-rotate"><svg><use href="#rotate"/></svg><span>Spin</span></button>
+  <button id="pins" title="Hide branch markers" aria-label="Hide branch markers" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.4"/><path class="strike" d="M3 3l18 18"/></svg></button>
+  <button id="explode"><svg><use href="#bloom-icon"/></svg>Bloom</button>
+  <button class="icon-btn motion" aria-label="Pause motion"><svg><use href="#pause"/></svg></button>
+ </div>
+</dialog>
+<dialog id="harp" aria-label="Tree harp">
+ <canvas id="glade" aria-hidden="true"></canvas>
+ <div id="harp-display"></div>
+ <div id="strings" role="group" aria-label="Seven strings. Drag across the flowers or press number keys 1 through 7.">
+  <canvas id="resonance" aria-hidden="true"></canvas>
+ </div>
+ <div class="harp-head">
+  <div class="harp-brand"><img src="assets/mark.svg" alt="VVB."><span>Tree harp</span></div>
+  <div class="harp-detail">
+   <div id="harp-hint"><span>Strum the flowers</span><span> or press 1–7</span></div>
+   <button id="harp-visit" type="button" hidden><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+  </div>
+  <button type="button" id="harp-sound" title="Mute instrument" aria-label="Instrument sound" aria-pressed="true"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound on</span></button>
+  <button type="button" id="harp-close" aria-label="Back to tree" autofocus><span>Back to tree</span><svg aria-hidden="true"><use href="#cross"/></svg></button>
+ </div>
+ <div class="score-controls">
+  <button id="harp-replay" type="button" aria-label="Play demo" title="Play demo"><svg aria-hidden="true"><symbol id="harp-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol><use href="#play"/></svg><span>Play demo</span></button>
+  <div class="score-strip"><canvas id="score" role="img" aria-label="Empty melody"></canvas><span id="score-length">0 / 24</span></div>
+  <button type="button" id="harp-undo" title="Undo last note" aria-label="Undo last note" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h11a5 5 0 0 1 0 10h-3M8 5l-5 5 5 5"/></svg></button>
+  <button type="button" id="harp-clear" title="Clear melody" aria-label="Clear melody" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16m-11 0V3h6v3M6 6l1 14h10l1-14m-8 4v6m4-6v6"/></svg></button>
+  <button type="button" id="harp-save" title="Save WAV" aria-label="Save melody as WAV" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><span>Save WAV</span></button>
+ </div>
+ <p class="harp-caption" role="status" aria-live="polite"></p>
+</dialog>
+
+<dialog id="flight" aria-label="Guided portfolio tour">
+ <canvas id="night" aria-hidden="true"></canvas>
+ <canvas id="flight-points" aria-hidden="true"></canvas>
+ <header class="flight-head">
+  <div class="flight-wordmark"><img src="assets/mark.svg" alt="VVB."><span>Portfolio flight</span></div>
+  <button type="button" id="flight-sound" aria-label="Tour sound" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
+  <button type="button" id="flight-exit" autofocus aria-label="Back to tree"><span>Back to tree</span><svg aria-hidden="true"><use href="#cross"/></svg></button>
+ </header>
+ <div class="flight-middle">
+  <div class="flight-copy">
+   <div class="flight-story" aria-live="polite" aria-atomic="true">
+    <p class="flight-tag"><span id="flight-index"></span><span id="flight-topic"></span></p>
+    <h2 id="flight-title"></h2>
+    <p id="flight-body"></p>
+   </div>
+   <button type="button" id="flight-open"><span>Open section</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+  </div>
+  <div id="flight-art" role="button" tabindex="0" aria-label="Send a wave of light through the phoenix"></div>
+ </div>
+ <div class="flight-bar">
+  <button type="button" id="flight-play" aria-label="Pause tour" aria-pressed="true">
+   <svg class="time-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="100"/></svg>
+   <svg aria-hidden="true"><use href="#pause"/></svg>
+  </button>
+  <button type="button" id="flight-prev" aria-label="Previous chapter"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+  <nav id="flight-nav" aria-label="Tour chapters"></nav>
+  <button type="button" id="flight-next" aria-label="Next chapter"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+ </div>
+</dialog>
+
+<dialog id="medal" aria-labelledby="medal-title"><button class="close icon-btn" aria-label="Close badge"><svg><use href="#cross"/></svg></button><img alt=""><h3 id="medal-title"></h3><p></p><a href="https://leetcode.com/u/Veeravarma16/" target="_blank" rel="noopener noreferrer">LeetCode · @Veeravarma16</a></dialog>
+<p hidden id="guide-koi">Hold the tree to draw the koi closer and move to guide them. Press K to call or release them.</p>
+<div id="toast" role="status"></div>
+</body>
+</html>

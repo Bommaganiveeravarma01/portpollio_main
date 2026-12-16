@@ -1,0 +1,57 @@
+/* The swatch shows the warm edge and darker grain of the wood. */
+.light-picker [data-mode=walnut]{--gem:#a45c36;--tint:#4a2218;--flash:#efbd83}
+.light-picker [data-mode=walnut]:before{
+ background:radial-gradient(ellipse at 32% 22%,#fff6decd,transparent 23%),
+ repeating-radial-gradient(ellipse at -50% 145%,#4a1f1000 0 2px,#35120950 2.5px 3.2px),
+ linear-gradient(138deg,#f4c69b 5%,#ac6134 41%,#502416 78%,#d49359);
+ box-shadow:inset 0 0 0 1px #ffe5be9c,0 0 5px #bb6a4730
+}
+.light-picker:has([data-mode=walnut]:is(:hover,:focus-visible)) .light-name:after{content:"Walnut"}
+/* A zoomed canopy can pass behind the material and season controls. */
+#explorer.full-tree .lab-head:before{
+ content:"";position:fixed;inset:0 0 auto;height:calc(var(--toolbar-bottom,5rem) + 2.8rem);
+ pointer-events:none;z-index:-1;opacity:0;
+ background:linear-gradient(#030817ec,#030817c7 var(--toolbar-bottom,5rem),transparent)
+}
+#explorer.full-tree.close-up .lab-head:before{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.paused) #explorer.full-tree .lab-head:before{transition:opacity .24s ease}
+}
+@media(min-width:1081px) and (max-width:1160px) and (min-height:551px){
+ #explorer.full-tree .lab-title{font-size:1.07rem;gap:.49rem;white-space:nowrap}
+ #explorer.full-tree .light-picker button{width:2.19rem}
+}
+@media(max-width:479px){
+ #explorer.full-tree .lab-head .exit-view{width:2.6rem;justify-content:center;padding:.6rem;gap:0}
+ #explorer.full-tree .lab-head .exit-view span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media(min-width:384px) and (max-width:420px){
+ #home .dock{left:max(.78rem,var(--safe-x));right:max(.78rem,var(--safe-x))}
+ #home .tree-tools{gap:.2rem}
+ #home #play-tree{font-size:.77rem;padding:0 .52rem}
+ #home .light-picker button{width:1.68rem}
+}
+@media(max-width:383px){
+ #home #play-tree{font-size:0;gap:0;width:2.22rem;justify-content:center;padding:0}
+ #home #play-tree svg{width:1.38rem}
+}
+@media(max-width:315px){
+ #home .light-picker button{width:1.52rem}
+ #home .tree-tools{gap:0}
+ #home .media-btns{gap:0}
+ #home .dock{left:max(.35rem,var(--safe-x));right:max(.35rem,var(--safe-x))}
+ #explorer.full-tree .lab-head #view-switch{width:2.55rem;gap:0;padding:0}
+ #explorer.full-tree .lab-head #view-switch span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media(max-width:265px){
+ #home .light-picker{gap:0}
+ #home .light-picker button:after{width:20px;height:20px}
+ #home .light-picker button:before{width:14px;height:14px}
+ #home #sound{min-width:1.55rem}
+ #home .tree-tools #play-tree,#home .tree-tools .call-koi,#home .tree-tools #bloom{width:1.7rem;min-width:1.7rem}
+ #home #sound{width:1.55rem;justify-content:center}
+ #explorer.full-tree .lab-head .light-picker button{width:1.65rem}
+ #explorer.full-tree .lab-controls{padding-inline:.22rem;gap:.12rem}
+ #explorer.full-tree .lab-controls .motion{width:2rem;height:2rem}
+ #explorer.full-tree .season-view .season-names button{font-size:.58rem}
+}

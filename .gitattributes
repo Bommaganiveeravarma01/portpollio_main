@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.svg text
+three.js linguist-vendored
+tree.js linguist-generated
+style.css linguist-generated

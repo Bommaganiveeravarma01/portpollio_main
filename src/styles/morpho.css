@@ -1,0 +1,25 @@
+/* One butterfly sits on the tree layer, below the live branch labels. */
+/* Contain the previous frame's position while switching viewport sizes. */
+#home{overflow-x:clip}
+@media(max-width:900px){#forest{overflow-x:clip}}
+#garden-air,#perch{position:absolute;inset:0 auto auto 0;display:block;pointer-events:none;will-change:transform;transform-origin:0 0}
+#garden-air{width:1px;height:1px}
+#perch{z-index:5;pointer-events:auto;border-radius:50%;cursor:pointer;touch-action:manipulation}
+#perch:focus-visible{outline:1.5px solid var(--season);outline-offset:5px}
+#perch.away,.reading #perch,.beyond-home #perch{pointer-events:none}
+.beyond-home #perch,.reading #perch{visibility:hidden}
+#harp #garden-air{display:none}
+@media(min-width:960px){
+ html:not(.beyond-home) #header .nav-wrap{grid-template-columns:auto 1fr auto}
+ html:not(.beyond-home) #nav{justify-self:center;gap:clamp(1.46rem,2.72vw,3.5rem)}
+}
+@media(min-width:960px) and (max-width:1190px){
+ html:not(.beyond-home) #nav{gap:1.84vw}
+ #header .contact-btn{padding-inline:.86rem}
+}
+@media(max-width:479px){
+ html:not(.beyond-home) #header .contact-btn{display:flex;font-size:.88rem;gap:.45rem;min-height:2.4rem;padding:0 .85rem;width:auto}
+}
+@media(max-width:314px){
+ html:not(.beyond-home) #header .contact-btn{font-size:0;width:2.38rem;min-height:2.38rem;padding:0;gap:0}
+}
